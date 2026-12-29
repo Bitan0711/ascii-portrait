@@ -711,13 +711,8 @@
     settings = Object.assign({}, settings, { eyes: eyesSet, face: faceSet });
     calib = null;
     build();
-    const code = `eyes: [\n    ${JSON.stringify(eyesSet[0])},\n    ${JSON.stringify(eyesSet[1])}\n  ],\n  face: ${JSON.stringify(faceSet)},`
-      .replace(/"(\w+)":/g, "$1: ").replace(/,(?=\w)/g, ", ");
-    if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
-    showToast(`Done! Blinking and eye-tracking are on. To keep these, paste into the settings in
-      <b>my-portrait.js</b> (or portrait.js), replacing the eyes/face lines:<pre>${code}</pre>
-      <i>Press D to check the green shapes. Click anywhere to close.</i>`);
-    calib = { done: true };
+    // Calibration is complete. Keep the settings active without displaying a message.
+    calib = null;
   }
 
   // ---------- Interaction ----------
